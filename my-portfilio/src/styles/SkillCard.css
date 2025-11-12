@@ -1,0 +1,56 @@
+.skill-card {
+  border: 2px solid var(--border);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+.skill-card.hovered {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transform: translateY(-8px);
+}
+
+.card-header {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+
+.star-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.skill-card.hovered .star-wrapper {
+  transform: scale(1.1) rotate(12deg);
+}
+
+.star-icon {
+  width: 3rem;
+  height: 3rem;
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.card-content li {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0.25rem 0;
+}

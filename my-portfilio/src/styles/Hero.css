@@ -1,0 +1,61 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: #FFFAFA;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 64rem;
+}
+
+.hero-title {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 10vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  
+}
+
+.hero-subtitle {
+  font-family: "Azeret Mono", monospace;
+  font-size: 2rem;
+  color: rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.05em;
+}
+
+.hero-arrow {
+  position: absolute;
+  bottom: 3rem;
+}
+
+.arrow-icon {
+  width: 2rem;
+  height: 2rem;
+  color: rgba(0, 0, 0, 0.7);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2.5rem, 10vw, 6rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
