@@ -3,30 +3,17 @@
 //import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { Heart, Lightbulb, Users, Target } from "lucide-react"
 import  SkillCard  from "./SkillCard"
+import  SoftSkillCard from "./SoftSkillCard"
 import "../styles/Skills.css"
+import "../styles/SkillCard.css"
+import "../styles/SoftSkillCard.css"
+
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Skills() {
- /* const sectionRef = useRef(null)
-  const titleRef = useRef(null)
-
-  useEffect(() => {
-    if (titleRef.current) {
-      gsap.from(titleRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.8,
-        ease: "power3.out",
-      })
-    }
-  }, [])
-*/
   const skills = [
     {
       title: "Frontend Development",
@@ -41,26 +28,36 @@ export default function Skills() {
       items: ["Node.js", "Python", "PostgreSQL", "MongoDB", "REST API"],
     },
   ]
-
+      
   const softSkills = [
-    {
-      title: "Kommunikation",
-      description: "Ich liebe klare und effektive Kommunikation",
-    },
-    {
-      title: "Teamarbeit",
-      description: "Ich liebe es, in Teams zu arbeiten und Ideen auszutauschen",
-    },
-    {
-      title: "Kreativität",
-      description: "Ich liebe es, kreative Lösungen zu finden",
-    },
-  ]
+      {
+        icon: Heart,
+        title: "Empathie",
+        description: "Verstehen der Nutzerbedürfnisse und Teamdynamik",
+      },
+      {
+        icon: Lightbulb,
+        title: "Kreativität",
+        description: "Innovative Lösungsansätze für komplexe Probleme",
+      },
+      {
+        icon: Users,
+        title: "Teamarbeit",
+        description: "Effektive Zusammenarbeit in interdisziplinären Teams",
+      },
+      {
+        icon: Target,
+        title: "Zielorientierung",
+        description: "Fokus auf Ergebnisse und kontinuierliche Verbesserung",
+      },
+    ];    
+
 
   return (
-    <section id="skills" /*ref={sectionRef}*/ className="skills-section">
+    <>
+    <section id="skills" className="skills-section">
       <div className="skills-container">
-        <h2 /*ref={titleRef}*/  className="skills-title">
+        <h2  className="skills-title">
           Skills
         </h2>
 
@@ -69,8 +66,22 @@ export default function Skills() {
             <SkillCard key={index} {...skill} index={index} />
           ))}
         </div>
-
       </div>
     </section>
+    <section className="softskills-section">
+      <div className="softskills-container">
+        <div className="softskills-grid">
+          {softSkills.map((skill, index) => (
+            <SoftSkillCard
+              key={index}
+              icon={skill.icon}
+              title={skill.title}
+              description={skill.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   )
 }

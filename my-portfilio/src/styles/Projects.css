@@ -1,0 +1,35 @@
+.projects-section {
+  padding: 100px 0;
+  background: #070b1a;
+  color: white;
+  text-align: center;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.projects-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.projects-subtitle {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-bottom: 60px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 120px;
+}
+
+.stacked-wrapper-container {
+  margin-top: 120px;
+}

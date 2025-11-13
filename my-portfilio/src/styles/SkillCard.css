@@ -1,15 +1,23 @@
+.skill-section {
+  padding: 96px 0;
+  opacity: 100;
+  transform: translateY(12px);
+  transition: opacity 520ms ease, transform 520ms ease;
+  margin-bottom: 10%;
+}
 .skill-card {
-  border: 2px solid var(--border);
-  border-radius: 1rem;
-  transition: all 0.3s ease;
-  overflow: hidden;
-  background-color: var(--card);
-  color: var(--card-foreground);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .skill-card.hovered {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transform: translateY(-8px);
+  transform: translateY(-6px);
+  border-color: rgba(0, 51, 255, 0.18);
+  box-shadow: 0 8px 30px rgba(118, 212, 255, 0.18);
 }
 
 .card-header {

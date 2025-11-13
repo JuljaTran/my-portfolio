@@ -1,91 +1,72 @@
-"use client"
+"use client";
 
-import { useEffect, useRef } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Mail, Linkedin } from "lucide-react"
+import { useState } from "react";
+import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import "../styles/Contact.css";
 
-gsap.registerPlugin(ScrollTrigger)
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
-export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (sectionRef.current) {
-      gsap.from(titleRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.8,
-        ease: "power3.out",
-      })
-
-      gsap.from(contentRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 70%",
-        },
-        opacity: 0,
-        y: 40,
-        duration: 0.8,
-        delay: 0.2,
-        ease: "power3.out",
-      })
-    }
-  }, [])
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+  };
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-20 px-6 min-h-[80vh] flex items-center">
-      <div className="container mx-auto max-w-4xl text-center">
-        <h2 ref={titleRef} className="font-heading text-5xl md:text-7xl font-bold mb-8">
-          Sag Hallo!
-        </h2>
+    <section id="contact" className="contact-section fade-in-section">
+      <div className="contact-container">
+        <h2 className="contact-title">Kontakt</h2>
+        <p className="contact-subtitle">
+          Haben Sie ein Projekt im Kopf? Lassen Sie uns darüber sprechen!
+        </p>
 
-        <div ref={contentRef} className="space-y-8">
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Erzählen Sie mir von Ihrem Projekt, lassen Sie uns gemeinsam etwas Großartiges schaffen.
-          </p>
+        <div className="contact-form-wrapper">
+          <form onSubmit={handleSubmit} className="contact-form">
+            <input
+              type="text"
+              placeholder="Ihr Name"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="contact-input"
+              required
+            />
+            <input
+              type="email"
+              placeholder="Ihre E-Mail"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="contact-input"
+              required
+            />
+            <textarea
+              placeholder="Ihre Nachricht"
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              className="contact-textarea"
+              required
+            />
+            <button type="submit" className="contact-submit">
+              Nachricht senden
+            </button>
+          </form>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
-            <a
-              href="tel:+491234567890"
-              className="px-8 py-3 bg-secondary rounded-full text-sm font-medium hover:bg-secondary/80 transition-colors"
-            >
-              Telefonnummer
+          <div className="contact-socials">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="social-link">
+              <Github className="social-icon" />
             </a>
-            <a
-              href="mailto:hello@julia.com"
-              className="px-8 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:bg-primary/90 transition-colors flex items-center gap-2"
-            >
-              <Mail className="w-4 h-4" />
-              Email
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
+              <Linkedin className="social-icon" />
             </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 bg-secondary rounded-full text-sm font-medium hover:bg-secondary/80 transition-colors flex items-center gap-2"
-            >
-              <Linkedin className="w-4 h-4" />
-              LinkedIn
+            <a href="mailto:hello@example.com" className="social-link">
+              <Mail className="social-icon" />
             </a>
-          </div>
-
-          <div className="pt-12 flex justify-center gap-8">
-            <div className="w-20 h-20 rounded-full border-4 border-primary/20 flex items-center justify-center">
-              <span className="text-3xl">👋</span>
-            </div>
-            <div className="w-20 h-20 rounded-full border-4 border-accent/20 flex items-center justify-center">
-              <span className="text-3xl">😊</span>
-            </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -3,6 +3,7 @@
   padding: 5rem 1.5rem;
   background: #1a1a1a; /* dunkler Hintergrund */
   color: #fff;
+  z-index: 1;
 }
 
 .about-container {

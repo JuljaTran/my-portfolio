@@ -1,0 +1,22 @@
+.gradient-blob {
+  position: fixed;   /* fixed, damit sie immer sichtbar im Hintergrund sind */
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.4;
+  pointer-events: none; 
+  z-index: 0;        /* Hintergrund */
+}
+
+.gradient-blob-orange {
+  background: radial-gradient(circle, #ff8c42, #ff3d00);
+}
+
+.gradient-blob-yellow {
+  background: radial-gradient(circle, #ffe066, #ffc107);
+}
+
+/* Positionen und Größen der Blobs */
+.blob1 { width: 500px; height: 500px; top: 0; right: 0; }
+.blob2 { width: 600px; height: 600px; top: 20%; left: -10%; }
+.blob3 { width: 450px; height: 450px; top: 60%; right: 10%; }
+.blob4 { width: 550px; height: 550px; bottom: 0; left: 20%; }
